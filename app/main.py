@@ -1,11 +1,15 @@
 import json
+import logging
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from app import store
-from app.schemas import DraftRequest, Draft, StoredDraft, Review
-from app.llm import generate_draft, stream_draft
+from app.schemas import DraftRequest, StoredDraft, Review
+from app.llm import stream_draft
+from app.service import create_guarded_draft
 
 app = FastAPI(title="SocialDesk AI (ficticio)")
+
+logger = logging.getLogger("uvicorn.error")
 
 @app.get("/health")
 def health():
@@ -14,10 +18,13 @@ def health():
 @app.post("/posts/draft", response_model=StoredDraft)
 def draft_post(req: DraftRequest):
     try:
-        draft = generate_draft(req.topic, req.tone, req.max_chars)
+        result = create_guarded_draft(req.topic, req.tone, req.max_chars)
     except Exception as exc:
+        logger.exception("falló la generación del borrador")
         raise HTTPException(status_code=503, detail="El servicio de LLM no esta disponible") from exc
-    return store.create_draft(draft.text, draft.hashtags)
+    logger.info("borrador resultado=%s llamadas=%s tokens=%s violaciones=%s",
+                result.outcome, result.llm_calls, result.total_tokens, result.violations)
+    return store.create_draft(result.draft.text, result.draft.hashtags)
 
 @app.get("/posts/{draft_id}", response_model=StoredDraft)
 def get_post(draft_id: int):
