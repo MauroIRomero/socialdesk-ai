@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
 from app.schemas import Draft
+from app.service import GuardedResult
 
 client = TestClient(app)
 
@@ -8,14 +9,15 @@ def test_healt():
     assert client.get("/health").json() == {"status": "ok"}
 
 def test_draft_ok(monkeypatch):
-    monkeypatch.setattr("app.main.generate_draft", lambda topic, tone, max_chars: Draft(text="hola", hashtags=["#X"]))
+    _fake_llm(monkeypatch)
     r = client.post("/posts/draft/", json={"topic": "lanzamiento de cafe", "tone": "cercano"})
+    assert r.status_code == 200
     assert r.json()["text"] == "hola"
 
 def test_draft_llm_down(monkeypatch):
-    def boom(topic, tone, max_chars):
+    def boom(t, tone, m):
         raise RuntimeError("caído")
-    monkeypatch.setattr("app.main.generate_draft", boom)
+    monkeypatch.setattr("app.main.create_guarded_draft", boom)
     r = client.post("/posts/draft", json={"topic": "café de especialidad"})
     assert r.status_code == 503
 
@@ -38,3 +40,33 @@ def test_stream_llm_down(monkeypatch):
     monkeypatch.setattr("app.main.stream_draft", boom)
     r = client.get("/posts/draft/stream", params={"topic": "café de especialidad"})
     assert "event: error" in r.text
+
+def _fake_llm(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.create_guarded_draft",
+        lambda t, tone, m: GuardedResult(Draft(text="hola", hashtags=["#x"]), "ok", [], 10, 1),
+    )
+
+def _create(monkeypatch):
+    _fake_llm(monkeypatch)
+    return client.post("/posts/draft", json={"topic": "café de especialidad"}).json()
+
+def test_new_draft_is_pending(monkeypatch):
+    created = _create(monkeypatch)
+    assert created["status"] == "pendiente"
+
+def test_approve_flow(monkeypatch):
+    created = _create(monkeypatch)
+    r = client.post(f"/posts/{created['id']}/approve", json={"note": "ok"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "aprobado"
+    assert client.get(f"/posts/{created['id']}").json()["reviewer_note"] == "ok"
+
+def test_cannot_review_twice(monkeypatch):
+    created = _create(monkeypatch)
+    client.post(f"/posts/{created['id']}/approve")
+    r = client.post(f"/posts/{created['id']}/reject", json={"note": "mejor no"})
+    assert r.status_code == 409
+
+def test_review_not_found():
+    assert client.post("/posts/999/approve").status_code == 404

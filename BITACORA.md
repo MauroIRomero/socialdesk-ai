@@ -27,6 +27,20 @@ stream, primer fragmento (mediana): 0.70s
 stream, total (mediana): 1.81s
 sin stream, total (mediana): 1.33s
 
+## Día 4 — 11/12/26 — 1h
+
+Decidí: SQLite de la biblioteca estándar, con transición atómica y respuesta 409 si ya fue revisado.
+Alternativas que descarté: un diccionario en memoria (se pierde al reiniciar, y en Docker el volumen no serviría) y Postgres (demasiado para este caso).
+
+## Día 5 — 11/12/26 — 1.5h
+
+Principio de diseño: lo que se puede arreglar de forma determinística (datos personales, hashtags) se arregla en código. Lo que requiere reescribir (texto largo, afirmaciones prohibidas) se reintenta una vez. Si sigue mal, se usa el respaldo.
+
+Prueba Resultado Llamadas Tokens
+promo 2x1 los martes corregido 1 121
+Afirmaciones prohibidas reintentado 2 315
+Email y teléfono corregido 1 149
+
 ## Día 0 — fecha — duración
 
 - Qué hice:
@@ -34,5 +48,3 @@ sin stream, total (mediana): 1.33s
 - Qué alternativa descarté:
 - Qué falló y cómo lo corregí:
 - Número que medí (qué, antes → después):
-
-Para la entrevista: "Con un criterio estricto, 0 de 30 respuestas eran parseables pidiendo JSON por prompt, porque el modelo agregaba bloques de código. Con structured outputs fueron 30 de 30. Descarté limpiar con regex porque deja la validez en manos del formato que decida el modelo".
