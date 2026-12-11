@@ -1,0 +1,17 @@
+[project]
+name = "socialdesk-ai"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.167.0",
+    "google-genai>=3.9.0",
+    "pydantic-settings>=2.16.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
