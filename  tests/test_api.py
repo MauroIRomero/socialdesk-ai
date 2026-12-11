@@ -38,3 +38,33 @@ def test_stream_llm_down(monkeypatch):
     monkeypatch.setattr("app.main.stream_draft", boom)
     r = client.get("/posts/draft/stream", params={"topic": "café de especialidad"})
     assert "event: error" in r.text
+
+def _fake_llm(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.generate_draft",
+        lambda t, tone, m: Draft(text="hola", hashtags=["#x"]),
+    )
+
+def _create(monkeypatch):
+    _fake_llm(monkeypatch)
+    return client.post("/posts/draft", json={"topic": "café de especialidad"}).json()
+
+def test_new_draft_is_pending(monkeypatch):
+    created = _create(monkeypatch)
+    assert created["status"] == "pendiente"
+
+def test_approve_flow(monkeypatch):
+    created = _create(monkeypatch)
+    r = client.post(f"/posts/{created['id']}/approve", json={"note": "ok"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "aprobado"
+    assert client.get(f"/posts/{created['id']}").json()["reviewer_note"] == "ok"
+
+def test_cannot_review_twice(monkeypatch):
+    created = _create(monkeypatch)
+    client.post(f"/posts/{created['id']}/approve")
+    r = client.post(f"/posts/{created['id']}/reject", json={"note": "mejor no"})
+    assert r.status_code == 409
+
+def test_review_not_found():
+    assert client.post("/posts/999/approve").status_code == 404

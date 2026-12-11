@@ -1,7 +1,8 @@
 import json
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from app.schemas import DraftRequest, Draft
+from app import store
+from app.schemas import DraftRequest, Draft, StoredDraft, Review
 from app.llm import generate_draft, stream_draft
 
 app = FastAPI(title="SocialDesk AI (ficticio)")
@@ -10,12 +11,36 @@ app = FastAPI(title="SocialDesk AI (ficticio)")
 def health():
     return {"status": "ok"}
 
-@app.post("/posts/draft", response_model=Draft)
+@app.post("/posts/draft", response_model=StoredDraft)
 def draft_post(req: DraftRequest):
     try:
-        return generate_draft(req.topic, req.tone, req.max_chars)
+        draft = generate_draft(req.topic, req.tone, req.max_chars)
     except Exception as exc:
         raise HTTPException(status_code=503, detail="El servicio de LLM no esta disponible") from exc
+    return store.create_draft(draft.text, draft.hashtags)
+
+@app.get("/posts/{draft_id}", response_model=StoredDraft)
+def get_post(draft_id: int):
+    draft = store.get_draft(draft_id)
+    if draft is None:
+        raise HTTPException(status_code=404, detail="Borrador no encontrado")
+    return draft
+
+def _review(draft_id: int, new_status: str, review: Review | None):
+    if store.get_draft(draft_id) is None:
+        raise HTTPException(status_code=404, detail="Borrador no encontrado")
+    note = review.note if review else None
+    if not store.set_status(draft_id, new_status, note):
+        raise HTTPException(status_code=409, detail="El borrador ya fue revisado")
+    return store.get_draft(draft_id)
+
+@app.post("/posts/{draft_id}/approve", response_model=StoredDraft)
+def approve_post(draft_id: int, review: Review | None = None):
+    return _review(draft_id, "aprobado", review)
+
+@app.post("/posts/{draft_id}/reject", response_model=StoredDraft)
+def reject_post(draft_id: int, review: Review | None = None):
+    return _review(draft_id, "rechazado", review)
 
 def sse(topic: str, tone: str, max_chars: int):
     try:
