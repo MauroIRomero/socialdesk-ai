@@ -1,0 +1,7 @@
+{
+  "¿Cómo mantengo el estado en un componente?": "How do I maintain state in a component?",
+  "¿Cuál es la diferencia entre useState y useReducer?": "What is the difference between useState and useReducer?",
+  "¿Cómo comparto estado entre dos componentes?": "How do I share state between two components?",
+  "¿Cómo escribo un story con args?": "How do I write a story with args?",
+  "¿Cómo agrego un decorator para envolver mis stories?": "How do I add a decorator to wrap my stories?"
+}

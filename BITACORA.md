@@ -281,3 +281,50 @@
   - La distancia mide vocabulario, no que la página sea la correcta.
   - La verificación de citas usa una expresión regular (podría confundir arr[0] con una cita).
   - La inyección no se probó contra el modelo, porque la distancia la cortó antes. Queda para el Día 12.
+
+## Día 9 — 15/12/26 — 2.5h
+
+- Qué hice:
+  - Evalué la recuperación y las respuestas de punta a punta con 20 preguntas en inglés, 5 en español y 5 fuera de tema.
+  - Comparé tamaños de fragmento, búsqueda híbrida (BM25 + RRF), traducción de la consulta y 1 o 2 fragmentos por página.
+  - Arreglé la verificación de citas agrupadas y revisé 5 respuestas a mano.
+
+- Qué decidí y por qué:
+  - Traducir al inglés las preguntas en español antes de buscar (con caché): los embeddings están pensados para inglés.
+  - Umbral 1,2: las preguntas válidas llegan a 1,094 y se superponen con temas cercanos, así que ningún umbral separa todo. La segunda defensa es enough_evidence del modelo.
+  - k=6 en /ask: con k=4 había rechazos porque la página relevante no entraba.
+  - Hasta 2 fragmentos por página, con 20 candidatos: cita mejor la página esperada por ~12% más de tokens.
+
+- Qué alternativa descarté:
+  - Búsqueda híbrida: en inglés MRR 0,75 (contra 0,71), pero en español 80% contra 100% de la traducción (diferencia dentro del ruido con 5 preguntas). No justifica la complejidad.
+  - Fragmentos de 600 o 2400 caracteres: no mejoran sobre 1200.
+  - Pasar la pregunta traducida también al prompt: en español 4/5 contra 3/5, pero lo único que ganó fue una respuesta incompleta que cita otra página.
+
+- Qué falló y cómo lo corregí:
+  - Las citas agrupadas como [2, 4] generaban advertencias falsas. Arreglé la expresión regular: advertencias 6 → 0.
+  - "How do I write my first story?" se rechaza: la pregunta no nombra Storybook (distancia 0,944). Aun agregándolo (0,590), la página esperada no entra en los 6 primeros. Sin corregir.
+  - "¿Cómo escribo un story con args?" se rechaza y su gemela en inglés se responde, con los mismos fragmentos. Se rechazó en las 4 corridas con 1 fragmento por página, con y sin la traducción en el prompt. Causa sin establecer.
+
+- Números que medí:
+  - Recuperación en inglés (fragmentos de 1200): hit@4 90%, hit@6 95%, MRR 0,71; 4/20 falsos rechazos con umbral 0,85.
+  - Recuperación en español: sin traducir, hit@6 60% y 5/5 rechazadas; traduciendo, hit@6 100%, MRR 0,83 y 0 falsos rechazos.
+  - De punta a punta, antes (k=4, 0,85): inglés 14/20 respondidas, español 0/5, 36% cita la página esperada, 797 tokens, 16 llamadas.
+  - Configuración final (k=6, traducción, 1,2, 2 por página), dos corridas: 23/25 respondidas; cita la esperada en 20 y 21 de 25; ~1240 tokens; 27 llamadas.
+  - Misma configuración con 1 por página, dos corridas: 22 y 23 respondidas; cita la esperada en 18 y 18; 1107 tokens.
+  - Fuera de tema: 5/5 rechazadas (las 2 de temas cercanos llegan al modelo y las rechaza él).
+  - Revisión manual (5 respuestas): 3 correctas, 2 incompletas, 0 incorrectas.
+  - Tests: 41 verdes.
+
+- Limitaciones que reconozco:
+  - 25 preguntas válidas y 5 en español: dos corridas iguales difieren en 1 o 2 preguntas.
+  - Cambié fragmentos por página y candidatos a la vez: no sé cuánto aporta cada uno.
+  - "Cita la página esperada" no mide si la respuesta es correcta.
+  - La traducción es una llamada más al modelo en preguntas en español no cacheadas, y sus tokens no se cuentan.
+  - Con 2 fragmentos por página, la lista de fuentes puede repetir una URL.
+  - La respuesta a "¿Cómo mantengo el estado?" se basa en componentes de clase, no en useState.
+
+### Control de mitad de camino
+
+- Sin atraso respecto del plan.
+- Hecho: evaluación de /posts/draft, /ask con citas, comparación de configuraciones y bitácora con números.
+- Pendiente: completar los campos [completá] de días anteriores.

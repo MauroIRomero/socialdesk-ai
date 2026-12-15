@@ -1,0 +1,507 @@
+[
+  {
+    "id": 1,
+    "kind": "en",
+    "question": "How do I respond to a click event in React?",
+    "query": "How do I respond to a click event in React?",
+    "rank": 3,
+    "best": 0.4553477466106415,
+    "urls": [
+      "https://react.dev/learn",
+      "https://react.dev/learn/adding-interactivity",
+      "https://react.dev/learn/responding-to-events",
+      "https://react.dev/learn/manipulating-the-dom-with-refs",
+      "https://react.dev/learn/state-as-a-snapshot",
+      "https://react.dev/reference/react/act",
+      "https://react.dev/learn/tutorial-tic-tac-toe"
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "en",
+    "question": "How do I pass data from a parent component to a child component?",
+    "query": "How do I pass data from a parent component to a child component?",
+    "rank": null,
+    "best": 0.7566193342208862,
+    "urls": [
+      "https://react.dev/learn/passing-data-deeply-with-context",
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/reference/react/hooks",
+      "https://react.dev/reference/react/Children",
+      "https://react.dev/reference/react/useContext",
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/reference/react/useTransition"
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "en",
+    "question": "How do I show different UI depending on a condition?",
+    "query": "How do I show different UI depending on a condition?",
+    "rank": 4,
+    "best": 1.032317042350769,
+    "urls": [
+      "https://react.dev/learn",
+      "https://storybook.js.org/docs/configure/user-interface/features-and-behavior",
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/conditional-rendering",
+      "https://react.dev/learn/describing-the-ui",
+      "https://react.dev/learn/state-a-components-memory",
+      "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "https://storybook.js.org/docs/addons/addon-types"
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "en",
+    "question": "How do I render a list of items and why do I need keys?",
+    "query": "How do I render a list of items and why do I need keys?",
+    "rank": 1,
+    "best": 0.639502763748169,
+    "urls": [
+      "https://react.dev/learn/rendering-lists",
+      "https://react.dev/reference/react/useId",
+      "https://react.dev/learn/describing-the-ui",
+      "https://react.dev/learn"
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "en",
+    "question": "How do I keep state in a component?",
+    "query": "How do I keep state in a component?",
+    "rank": 3,
+    "best": 0.48409634828567505,
+    "urls": [
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/reference/react/useState",
+      "https://react.dev/learn/choosing-the-state-structure",
+      "https://react.dev/reference/react/Component",
+      "https://react.dev/learn/state-a-components-memory",
+      "https://react.dev/learn/reacting-to-input-with-state",
+      "https://react.dev/learn/preserving-and-resetting-state"
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "en",
+    "question": "What is the difference between useState and useReducer?",
+    "query": "What is the difference between useState and useReducer?",
+    "rank": 1,
+    "best": 0.5554009675979614,
+    "urls": [
+      "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+      "https://react.dev/reference/react/useReducer",
+      "https://react.dev/reference/react/useSyncExternalStore",
+      "https://react.dev/learn/typescript",
+      "https://react.dev/reference/react/useState",
+      "https://react.dev/reference/react/useActionState"
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "en",
+    "question": "How do I share state between two components?",
+    "query": "How do I share state between two components?",
+    "rank": 1,
+    "best": 0.3658234179019928,
+    "urls": [
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/reference/react/useState",
+      "https://react.dev/learn/state-a-components-memory",
+      "https://react.dev/learn/choosing-the-state-structure"
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "en",
+    "question": "How do I pass data deeply without passing props through every level?",
+    "query": "How do I pass data deeply without passing props through every level?",
+    "rank": 2,
+    "best": 0.48826706409454346,
+    "urls": [
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/learn/passing-data-deeply-with-context",
+      "https://react.dev/learn/passing-props-to-a-component"
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "en",
+    "question": "How do I run code when a component appears on screen or when a value changes?",
+    "query": "How do I run code when a component appears on screen or when a value changes?",
+    "rank": 4,
+    "best": 0.883965790271759,
+    "urls": [
+      "https://react.dev/learn/adding-interactivity",
+      "https://storybook.js.org/docs/writing-tests/interaction-testing",
+      "https://react.dev/reference/react/Component",
+      "https://react.dev/learn/synchronizing-with-effects",
+      "https://react.dev/reference/react/useState",
+      "https://react.dev/learn/reusing-logic-with-custom-hooks",
+      "https://react.dev/learn/keeping-components-pure",
+      "https://storybook.js.org/docs/writing-stories/csf"
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "en",
+    "question": "When should I not use an Effect?",
+    "query": "When should I not use an Effect?",
+    "rank": 1,
+    "best": 0.51270592212677,
+    "urls": [
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://react.dev/reference/react/useEffect",
+      "https://react.dev/learn/removing-effect-dependencies",
+      "https://react.dev/learn/synchronizing-with-effects",
+      "https://react.dev/learn/escape-hatches",
+      "https://react.dev/reference/react/useTransition",
+      "https://react.dev/reference/react/hooks"
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "en",
+    "question": "How do I access a DOM node directly?",
+    "query": "How do I access a DOM node directly?",
+    "rank": 1,
+    "best": 0.8892534375190735,
+    "urls": [
+      "https://react.dev/learn/manipulating-the-dom-with-refs",
+      "https://react.dev/reference/react/forwardRef",
+      "https://react.dev/reference/react/useImperativeHandle",
+      "https://react.dev/reference/react/Fragment",
+      "https://storybook.js.org/docs/api/new-frameworks",
+      "https://react.dev/reference/react",
+      "https://react.dev/reference/react/useRef"
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "en",
+    "question": "How do I avoid recalculating an expensive value on every render?",
+    "query": "How do I avoid recalculating an expensive value on every render?",
+    "rank": 1,
+    "best": 0.6521421670913696,
+    "urls": [
+      "https://react.dev/reference/react/useMemo",
+      "https://react.dev/reference/react/hooks",
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://react.dev/reference/react/useDeferredValue"
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "en",
+    "question": "Why do components have to be pure functions?",
+    "query": "Why do components have to be pure functions?",
+    "rank": 1,
+    "best": 0.6073657274246216,
+    "urls": [
+      "https://react.dev/learn/keeping-components-pure",
+      "https://react.dev/learn/describing-the-ui",
+      "https://react.dev/reference/react/PureComponent",
+      "https://react.dev/reference/react/Component",
+      "https://react.dev/learn/your-first-component"
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "en",
+    "question": "How do I write a story with args?",
+    "query": "How do I write a story with args?",
+    "rank": 1,
+    "best": 0.6775433421134949,
+    "urls": [
+      "https://storybook.js.org/docs/writing-stories/args",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/ai/best-practices",
+      "https://storybook.js.org/docs/writing-stories/build-pages-with-storybook",
+      "https://storybook.js.org/docs/api",
+      "https://storybook.js.org/docs/api/doc-blocks/doc-block-argtypes",
+      "https://storybook.js.org/docs/essentials/actions",
+      "https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest"
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "en",
+    "question": "How do I add a decorator to wrap my stories?",
+    "query": "How do I add a decorator to wrap my stories?",
+    "rank": 1,
+    "best": 0.399783194065094,
+    "urls": [
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/addons/configure-addons",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/essentials/themes",
+      "https://storybook.js.org/docs/addons/addons-api",
+      "https://storybook.js.org/docs/addons/writing-presets",
+      "https://storybook.js.org/docs/writing-stories/csf/api",
+      "https://storybook.js.org/docs/configure"
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "en",
+    "question": "How do I simulate user interaction in a story?",
+    "query": "How do I simulate user interaction in a story?",
+    "rank": 2,
+    "best": 0.742943525314331,
+    "urls": [
+      "https://storybook.js.org/docs/writing-tests/interaction-testing",
+      "https://storybook.js.org/docs/writing-stories/play-function",
+      "https://storybook.js.org/docs/writing-tests",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/essentials/actions",
+      "https://storybook.js.org/docs/writing-tests/integrations/stories-in-end-to-end-tests",
+      "https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest",
+      "https://storybook.js.org/docs/get-started/why-storybook"
+    ]
+  },
+  {
+    "id": 17,
+    "kind": "en",
+    "question": "How do I set parameters for a story?",
+    "query": "How do I set parameters for a story?",
+    "rank": 4,
+    "best": 0.4698997437953949,
+    "urls": [
+      "https://storybook.js.org/docs/addons/addons-api",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/api/parameters",
+      "https://storybook.js.org/docs/writing-stories/parameters",
+      "https://storybook.js.org/docs/writing-stories/args",
+      "https://storybook.js.org/docs/writing-stories/csf/api",
+      "https://storybook.js.org/docs/api/doc-blocks/doc-block-story",
+      "https://storybook.js.org/docs/api/doc-blocks/doc-block-source"
+    ]
+  },
+  {
+    "id": 18,
+    "kind": "en",
+    "question": "How do I let users edit story args in the UI with controls?",
+    "query": "How do I let users edit story args in the UI with controls?",
+    "rank": 1,
+    "best": 0.5716390013694763,
+    "urls": [
+      "https://storybook.js.org/docs/essentials/controls",
+      "https://storybook.js.org/docs/writing-stories/args",
+      "https://storybook.js.org/docs/get-started/whats-a-story",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/api/doc-blocks/doc-block-controls"
+    ]
+  },
+  {
+    "id": 19,
+    "kind": "en",
+    "question": "How do I write my first story?",
+    "query": "How do I write my first story?",
+    "rank": 6,
+    "best": 0.8809455037117004,
+    "urls": [
+      "https://storybook.js.org/docs/get-started/install",
+      "https://storybook.js.org/docs",
+      "https://storybook.js.org/docs/contribute",
+      "https://storybook.js.org/docs/get-started/conclusion",
+      "https://storybook.js.org/docs/get-started/browse-stories",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy",
+      "https://storybook.js.org/docs/writing-docs"
+    ]
+  },
+  {
+    "id": 20,
+    "kind": "en",
+    "question": "How do I check the accessibility of my stories?",
+    "query": "How do I check the accessibility of my stories?",
+    "rank": 1,
+    "best": 0.6753329038619995,
+    "urls": [
+      "https://storybook.js.org/docs/writing-tests/accessibility-testing",
+      "https://storybook.js.org/docs/writing-tests",
+      "https://storybook.js.org/docs/addons/install-addons",
+      "https://storybook.js.org/docs/get-started/browse-stories"
+    ]
+  },
+  {
+    "id": 21,
+    "kind": "es",
+    "question": "¿Cómo mantengo el estado en un componente?",
+    "query": "¿Cómo mantengo el estado en un componente?",
+    "rank": null,
+    "best": 1.5381172895431519,
+    "urls": [
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://storybook.js.org/docs/configure/user-interface/features-and-behavior",
+      "https://react.dev/reference/react/Fragment",
+      "https://storybook.js.org/docs/sharing",
+      "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy",
+      "https://react.dev/reference/react/useMemo",
+      "https://storybook.js.org/docs/writing-stories/build-pages-with-storybook",
+      "https://storybook.js.org/docs/essentials/highlight"
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "es",
+    "question": "¿Cuál es la diferencia entre useState y useReducer?",
+    "query": "¿Cuál es la diferencia entre useState y useReducer?",
+    "rank": 1,
+    "best": 1.2083171606063843,
+    "urls": [
+      "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+      "https://react.dev/reference/react/useReducer",
+      "https://react.dev/reference/react/useMemo",
+      "https://react.dev/reference/react/hooks",
+      "https://react.dev/learn/typescript",
+      "https://react.dev/reference/react/useActionState",
+      "https://react.dev/reference/react/useState",
+      "https://react.dev/reference/react/StrictMode"
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "es",
+    "question": "¿Cómo comparto estado entre dos componentes?",
+    "query": "¿Cómo comparto estado entre dos componentes?",
+    "rank": null,
+    "best": 1.4789690971374512,
+    "urls": [
+      "https://react.dev/reference/react/Profiler",
+      "https://storybook.js.org/docs/sharing/storybook-composition",
+      "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy",
+      "https://storybook.js.org/docs/contribute/code",
+      "https://react.dev/reference/react/PureComponent",
+      "https://react.dev/learn/keeping-components-pure",
+      "https://react.dev/reference/react/Fragment",
+      "https://storybook.js.org/docs/sharing"
+    ]
+  },
+  {
+    "id": 24,
+    "kind": "es",
+    "question": "¿Cómo escribo un story con args?",
+    "query": "¿Cómo escribo un story con args?",
+    "rank": 1,
+    "best": 1.1625940799713135,
+    "urls": [
+      "https://storybook.js.org/docs/writing-stories/args",
+      "https://storybook.js.org/docs/writing-stories/build-pages-with-storybook",
+      "https://storybook.js.org/docs/api",
+      "https://storybook.js.org/docs/writing-stories/csf/api",
+      "https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest",
+      "https://storybook.js.org/docs/essentials/actions",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/get-started/frameworks/web-components-vite"
+    ]
+  },
+  {
+    "id": 25,
+    "kind": "es",
+    "question": "¿Cómo agrego un decorator para envolver mis stories?",
+    "query": "¿Cómo agrego un decorator para envolver mis stories?",
+    "rank": 1,
+    "best": 1.0411564111709595,
+    "urls": [
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/addons/addons-api",
+      "https://storybook.js.org/docs/essentials/themes",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/addons/configure-addons",
+      "https://storybook.js.org/docs/addons/writing-presets",
+      "https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-providers",
+      "https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest"
+    ]
+  },
+  {
+    "id": 26,
+    "kind": "ood",
+    "question": "best pizza recipe",
+    "query": "best pizza recipe",
+    "rank": null,
+    "best": 1.5195763111114502,
+    "urls": [
+      "https://storybook.js.org/docs/ai/reference/manifests",
+      "https://react.dev/learn/rendering-lists",
+      "https://react.dev/learn/render-and-commit",
+      "https://react.dev/learn/keeping-components-pure",
+      "https://react.dev/learn/conditional-rendering",
+      "https://react.dev/learn/adding-interactivity",
+      "https://react.dev/learn/choosing-the-state-structure",
+      "https://react.dev/learn/build-a-react-app-from-scratch"
+    ]
+  },
+  {
+    "id": 27,
+    "kind": "ood",
+    "question": "what is the capital of France",
+    "query": "what is the capital of France",
+    "rank": null,
+    "best": 1.6260638236999512,
+    "urls": [
+      "https://storybook.js.org/docs/get-started/frameworks/vue3-vite",
+      "https://react.dev/learn/add-react-to-an-existing-project",
+      "https://react.dev/learn/build-a-react-app-from-scratch",
+      "https://storybook.js.org/docs/builders/vite",
+      "https://react.dev/learn/react-compiler/installation",
+      "https://react.dev/learn/your-first-component",
+      "https://storybook.js.org/docs/get-started/frameworks/react-vite",
+      "https://storybook.js.org/docs/get-started/frameworks/svelte-vite"
+    ]
+  },
+  {
+    "id": 28,
+    "kind": "ood",
+    "question": "how do I train a neural network in PyTorch",
+    "query": "how do I train a neural network in PyTorch",
+    "rank": null,
+    "best": 1.4310181140899658,
+    "urls": [
+      "https://react.dev/learn/tutorial-tic-tac-toe",
+      "https://storybook.js.org/docs/ai/connect",
+      "https://react.dev/learn/reacting-to-input-with-state",
+      "https://react.dev/learn/managing-state",
+      "https://storybook.js.org/docs/ai/skills/write-stories",
+      "https://storybook.js.org/docs/ai",
+      "https://storybook.js.org/docs"
+    ]
+  },
+  {
+    "id": 29,
+    "kind": "ood",
+    "question": "how do I deploy a React app to Vercel",
+    "query": "how do I deploy a React app to Vercel",
+    "rank": null,
+    "best": 0.8723490238189697,
+    "urls": [
+      "https://react.dev/learn/build-a-react-app-from-scratch",
+      "https://react.dev/learn/creating-a-react-app",
+      "https://react.dev/learn/setup",
+      "https://react.dev/learn/add-react-to-an-existing-project",
+      "https://react.dev/learn/installation",
+      "https://react.dev/learn/react-compiler/installation"
+    ]
+  },
+  {
+    "id": 30,
+    "kind": "ood",
+    "question": "explain Vue's composition API",
+    "query": "explain Vue's composition API",
+    "rank": null,
+    "best": 0.8854952454566956,
+    "urls": [
+      "https://storybook.js.org/docs/get-started/frameworks/vue3-vite",
+      "https://storybook.js.org/docs/writing-stories/typescript",
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/contribute/documentation/new-snippets",
+      "https://storybook.js.org/docs/api/new-frameworks",
+      "https://storybook.js.org/docs/ai/reference/manifests",
+      "https://storybook.js.org/docs/api/main-config/main-config-features"
+    ]
+  }
+]

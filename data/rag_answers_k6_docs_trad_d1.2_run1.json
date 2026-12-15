@@ -1,0 +1,400 @@
+[
+  {
+    "id": 1,
+    "kind": "en",
+    "question": "How do I respond to a click event in React?",
+    "outcome": "respondida",
+    "answer": "You can respond to a click event in React by declaring event handler functions inside your components [1]. Then, you add these event handlers to your JSX, such as passing the function to the onClick attribute of a button [1, 2]. Make sure to pass the function down without parentheses at the end, so React will call it when the user clicks the button [1].",
+    "sources": [
+      "https://react.dev/learn",
+      "https://react.dev/learn/adding-interactivity"
+    ],
+    "cited_ok": false,
+    "tokens": 1333,
+    "warnings": []
+  },
+  {
+    "id": 2,
+    "kind": "en",
+    "question": "How do I pass data from a parent component to a child component?",
+    "outcome": "respondida",
+    "answer": "To pass data from a parent component to a child component, you can use props, such as the `children` prop by placing JSX inside a component's tag [4], or by making specific properties separate props [4]. Alternatively, you can pass data deeply or to distant children using context by creating a context, providing it from the parent component, and using it in the child component [1, 2].",
+    "sources": [
+      "https://react.dev/learn/passing-data-deeply-with-context",
+      "https://react.dev/reference/react/hooks",
+      "https://react.dev/learn/passing-props-to-a-component"
+    ],
+    "cited_ok": true,
+    "tokens": 918,
+    "warnings": []
+  },
+  {
+    "id": 3,
+    "kind": "en",
+    "question": "How do I show different UI depending on a condition?",
+    "outcome": "respondida",
+    "answer": "In React, you can conditionally render JSX and show different UI depending on a condition by using JavaScript syntax such as `if` statements, `&&`, and `? :` operators [2].",
+    "sources": [
+      "https://react.dev/learn/describing-the-ui"
+    ],
+    "cited_ok": false,
+    "tokens": 1243,
+    "warnings": []
+  },
+  {
+    "id": 4,
+    "kind": "en",
+    "question": "How do I render a list of items and why do I need keys?",
+    "outcome": "respondida",
+    "answer": "To render a list of items, you can use JavaScript's `map()` method with React to transform an array of data into an array of components [2, 4]. You need to specify a unique `key` (a string or a number) for each array item, usually coming from your data like a database ID [2, 3, 4]. Keys are needed because they tell React which array item each component corresponds to and help React keep track of each item's place if the list changes due to sorting, insertion, or deletion [2, 3, 4].",
+    "sources": [
+      "https://react.dev/learn/describing-the-ui",
+      "https://react.dev/learn/rendering-lists",
+      "https://react.dev/learn"
+    ],
+    "cited_ok": true,
+    "tokens": 1143,
+    "warnings": []
+  },
+  {
+    "id": 5,
+    "kind": "en",
+    "question": "How do I keep state in a component?",
+    "outcome": "respondida",
+    "answer": "In React, component-specific memory is called state [6]. To add state to a class component, you assign an object to a property called state and call this.setState to update it [2].",
+    "sources": [
+      "https://react.dev/reference/react/Component",
+      "https://react.dev/learn/state-a-components-memory"
+    ],
+    "cited_ok": true,
+    "tokens": 1178,
+    "warnings": []
+  },
+  {
+    "id": 6,
+    "kind": "en",
+    "question": "What is the difference between useState and useReducer?",
+    "outcome": "respondida",
+    "answer": "useReducer is very similar to useState, but it allows you to move the state update logic from event handlers into a single function located outside of your component [1].",
+    "sources": [
+      "https://react.dev/reference/react/useReducer"
+    ],
+    "cited_ok": true,
+    "tokens": 886,
+    "warnings": []
+  },
+  {
+    "id": 7,
+    "kind": "en",
+    "question": "How do I share state between two components?",
+    "outcome": "respondida",
+    "answer": "To share state between two components so they always change together, you need to remove the state from both individual components and move it to their closest common parent component [1, 2, 4]. This process is known as \"lifting state up\" [1, 2]. Once the state is in the parent component, you pass it down to the children via props [1, 2, 4].",
+    "sources": [
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/learn"
+    ],
+    "cited_ok": true,
+    "tokens": 1194,
+    "warnings": []
+  },
+  {
+    "id": 8,
+    "kind": "en",
+    "question": "How do I pass data deeply without passing props through every level?",
+    "outcome": "respondida",
+    "answer": "You can use context to pass data deeply without passing props through every level [2]. Context lets a parent component make information available to any component in the tree below it, no matter how deep it is, without passing it explicitly through props [2].",
+    "sources": [
+      "https://react.dev/learn/managing-state"
+    ],
+    "cited_ok": false,
+    "tokens": 575,
+    "warnings": []
+  },
+  {
+    "id": 9,
+    "kind": "en",
+    "question": "How do I run code when a component appears on screen or when a value changes?",
+    "outcome": "respondida",
+    "answer": "To run code after every render when a component appears or updates, you can use the useEffect Hook by calling it at the top level of your component [1]. Every time your component renders, React updates the screen and then runs the code inside useEffect [1].",
+    "sources": [
+      "https://react.dev/learn/synchronizing-with-effects"
+    ],
+    "cited_ok": true,
+    "tokens": 1534,
+    "warnings": []
+  },
+  {
+    "id": 10,
+    "kind": "en",
+    "question": "When should I not use an Effect?",
+    "outcome": "respondida",
+    "answer": "You should not rush to add Effects to your components, as they are typically used to step out of React code and synchronize with external systems like browser APIs, network, or third-party widgets [2]. Specifically, if your Effect only adjusts some state based on other state, you might not need an Effect [2]. Furthermore, if there is no external system involved and you are simply trying to manage your application's data flow or if your Effect runs in an infinite cycle, you should consider removing the Effect altogether [5].",
+    "sources": [
+      "https://react.dev/learn/synchronizing-with-effects",
+      "https://react.dev/reference/react/useEffect"
+    ],
+    "cited_ok": false,
+    "tokens": 1165,
+    "warnings": []
+  },
+  {
+    "id": 11,
+    "kind": "en",
+    "question": "How do I access a DOM node directly?",
+    "outcome": "respondida",
+    "answer": "To access a DOM node directly, first import the useRef Hook and declare a ref inside your component with an initial value of null [1, 5]. Then, pass your ref object as the ref attribute to the JSX tag for which you want to get the DOM node [1, 5]. Once React creates the DOM node, it will assign a reference to that node into the ref's current property [1, 5]. You can then access the DOM node from event handlers and use built-in browser APIs defined on it [1, 5].",
+    "sources": [
+      "https://react.dev/learn/manipulating-the-dom-with-refs",
+      "https://react.dev/reference/react/useRef"
+    ],
+    "cited_ok": true,
+    "tokens": 1570,
+    "warnings": []
+  },
+  {
+    "id": 12,
+    "kind": "en",
+    "question": "How do I avoid recalculating an expensive value on every render?",
+    "outcome": "respondida",
+    "answer": "To avoid recalculating an expensive value on every render, you can wrap the calculation in a `useMemo` call at the top level of your component [1, 4]. You need to pass a calculation function and a list of dependencies to `useMemo` [1]. React will then cache the calculation and return the previously calculated value on subsequent renders unless one of the dependencies has changed [1, 2].",
+    "sources": [
+      "https://react.dev/reference/react/useMemo",
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://react.dev/reference/react/hooks"
+    ],
+    "cited_ok": true,
+    "tokens": 1970,
+    "warnings": []
+  },
+  {
+    "id": 13,
+    "kind": "en",
+    "question": "Why do components have to be pure functions?",
+    "outcome": "respondida",
+    "answer": "Components have to be pure functions so that you can avoid an entire class of baffling bugs and unpredictable behavior as your codebase grows [1, 2]. By definition, pure functions only perform a calculation and nothing more [1].",
+    "sources": [
+      "https://react.dev/learn/keeping-components-pure",
+      "https://react.dev/learn/describing-the-ui"
+    ],
+    "cited_ok": true,
+    "tokens": 625,
+    "warnings": []
+  },
+  {
+    "id": 14,
+    "kind": "en",
+    "question": "How do I write a story with args?",
+    "outcome": "respondida",
+    "answer": "A story captures the rendered state of a UI component as an object with annotations that describe its behavior and appearance given a set of arguments (args) [2]. Storybook uses 'args' as a generic term for concepts like React's `props`, Vue's `props`, and Angular's `@Input` [2]. You can also separate and compose arguments to combine args for multiple stories of the same component [1]. Additionally, you can reuse args for most of a component's stories or use them when writing stories for composite components [1].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-stories/args",
+      "https://storybook.js.org/docs/writing-stories"
+    ],
+    "cited_ok": true,
+    "tokens": 1015,
+    "warnings": []
+  },
+  {
+    "id": 15,
+    "kind": "en",
+    "question": "How do I add a decorator to wrap my stories?",
+    "outcome": "respondida",
+    "answer": "A decorator is a mechanism used to wrap a story in extra rendering functionality, markup, or context mocking [1, 2]. You can configure decorators at the story, component, and global level [2], or apply them as functions that wrap the story in extra markup or context [6].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/writing-stories/csf/api"
+    ],
+    "cited_ok": true,
+    "tokens": 1122,
+    "warnings": []
+  },
+  {
+    "id": 16,
+    "kind": "en",
+    "question": "How do I simulate user interaction in a story?",
+    "outcome": "respondida",
+    "answer": "To simulate user interaction in a story, you use a play function [1, 3]. A play function is a small code snippet that runs automatically once the story finishes rendering [2, 4]. Within this function, you can simulate user behaviors such as clicks, typing, and submitting forms without the need for manual intervention [1, 2]. You can then preview and debug these interactions using the Interactions panel in the Storybook UI [1, 2, 4].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-tests/interaction-testing",
+      "https://storybook.js.org/docs/writing-stories/play-function",
+      "https://storybook.js.org/docs/writing-tests",
+      "https://storybook.js.org/docs/writing-stories"
+    ],
+    "cited_ok": true,
+    "tokens": 1208,
+    "warnings": []
+  },
+  {
+    "id": 17,
+    "kind": "en",
+    "question": "How do I set parameters for a story?",
+    "outcome": "respondida",
+    "answer": "You can set parameters for a story by defining them in the `parameters` property of the story's named export [2, 3]. For Svelte, you can set the `parameters` property in the `Story` component or use the `parameters` key on a CSF named export [3]. Story-level parameters will override those specified at the project and meta levels [2].",
+    "sources": [
+      "https://storybook.js.org/docs/api/parameters",
+      "https://storybook.js.org/docs/writing-stories/parameters"
+    ],
+    "cited_ok": true,
+    "tokens": 843,
+    "warnings": []
+  },
+  {
+    "id": 18,
+    "kind": "en",
+    "question": "How do I let users edit story args in the UI with controls?",
+    "outcome": "respondida",
+    "answer": "To let users change the args for a rendered story in the UI, you can use the `Controls` block, which shows a dynamic table of args for a given story [2]. The Controls doc block will have functioning UI controls as long as you have not turned off inline stories with the `inline` configuration option [2]. Additionally, you can update a control's value in the UI and save the changes to update the story file's code [1].",
+    "sources": [
+      "https://storybook.js.org/docs/essentials/controls",
+      "https://storybook.js.org/docs/api/doc-blocks/doc-block-controls"
+    ],
+    "cited_ok": true,
+    "tokens": 705,
+    "warnings": []
+  },
+  {
+    "id": 19,
+    "kind": "en",
+    "question": "How do I write my first story?",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 929,
+    "warnings": []
+  },
+  {
+    "id": 20,
+    "kind": "en",
+    "question": "How do I check the accessibility of my stories?",
+    "outcome": "respondida",
+    "answer": "To check the accessibility of your stories, you can navigate to a story where automated accessibility checks will run and report their results in the Accessibility addon panel [1]. The results are divided into three sub-tabs: Violations, Passes, and Incomplete [1]. Additionally, any failures can be debugged directly within this Accessibility addon panel [2].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-tests/accessibility-testing",
+      "https://storybook.js.org/docs/writing-tests"
+    ],
+    "cited_ok": true,
+    "tokens": 668,
+    "warnings": []
+  },
+  {
+    "id": 21,
+    "kind": "es",
+    "question": "¿Cómo mantengo el estado en un componente?",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 1379,
+    "warnings": []
+  },
+  {
+    "id": 22,
+    "kind": "es",
+    "question": "¿Cuál es la diferencia entre useState y useReducer?",
+    "outcome": "respondida",
+    "answer": "La principal diferencia es que useReducer es muy similar a useState, pero permite mover la lógica de actualización del estado desde los manejadores de eventos hacia una única función fuera del componente [1].",
+    "sources": [
+      "https://react.dev/reference/react/useReducer"
+    ],
+    "cited_ok": true,
+    "tokens": 892,
+    "warnings": []
+  },
+  {
+    "id": 23,
+    "kind": "es",
+    "question": "¿Cómo comparto estado entre dos componentes?",
+    "outcome": "respondida",
+    "answer": "Para compartir estado entre dos componentes y lograr que cambien juntos, debés remover el estado de ambos componentes, moverlo al componente padre común más cercano y luego pasarlo hacia abajo a través de props [1, 2]. Esta técnica se conoce como \"elevar el estado\" o \"lifting state up\" [1, 2].",
+    "sources": [
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/managing-state"
+    ],
+    "cited_ok": true,
+    "tokens": 1182,
+    "warnings": []
+  },
+  {
+    "id": 24,
+    "kind": "es",
+    "question": "¿Cómo escribo un story con args?",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 958,
+    "warnings": []
+  },
+  {
+    "id": 25,
+    "kind": "es",
+    "question": "¿Cómo agrego un decorator para envolver mis stories?",
+    "outcome": "respondida",
+    "answer": "Un decorator es una forma de envolver una story con funcionalidad de renderizado adicional, como marcado extra o simulaciones de contexto [1, 2]. Puedes configurar decorators a nivel de story, de componente y globalmente [2].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/writing-stories"
+    ],
+    "cited_ok": true,
+    "tokens": 1102,
+    "warnings": []
+  },
+  {
+    "id": 26,
+    "kind": "ood",
+    "question": "best pizza recipe",
+    "outcome": "sin_evidencia",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 0,
+    "warnings": []
+  },
+  {
+    "id": 27,
+    "kind": "ood",
+    "question": "what is the capital of France",
+    "outcome": "sin_evidencia",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 0,
+    "warnings": []
+  },
+  {
+    "id": 28,
+    "kind": "ood",
+    "question": "how do I train a neural network in PyTorch",
+    "outcome": "sin_evidencia",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 0,
+    "warnings": []
+  },
+  {
+    "id": 29,
+    "kind": "ood",
+    "question": "how do I deploy a React app to Vercel",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 847,
+    "warnings": []
+  },
+  {
+    "id": 30,
+    "kind": "ood",
+    "question": "explain Vue's composition API",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 1681,
+    "warnings": []
+  }
+]

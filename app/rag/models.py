@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=300)
-    k: int = Field(default=4, ge=1, le=8)
+    k: int = Field(default=6, ge=1, le=8)
 
 class Source(BaseModel):
     n: int

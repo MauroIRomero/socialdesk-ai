@@ -1,0 +1,198 @@
+[
+  {
+    "id": 1,
+    "kind": "en",
+    "question": "How do I respond to a click event in React?",
+    "expected": ["react/learn/responding-to-events"]
+  },
+  {
+    "id": 2,
+    "kind": "en",
+    "question": "How do I pass data from a parent component to a child component?",
+    "expected": ["react/learn/passing-props-to-a-component"]
+  },
+  {
+    "id": 3,
+    "kind": "en",
+    "question": "How do I show different UI depending on a condition?",
+    "expected": ["react/learn/conditional-rendering"]
+  },
+  {
+    "id": 4,
+    "kind": "en",
+    "question": "How do I render a list of items and why do I need keys?",
+    "expected": ["react/learn/rendering-lists"]
+  },
+  {
+    "id": 5,
+    "kind": "en",
+    "question": "How do I keep state in a component?",
+    "expected": [
+      "react/learn/state-a-components-memory",
+      "react/reference/react/useState"
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "en",
+    "question": "What is the difference between useState and useReducer?",
+    "expected": [
+      "react/reference/react/useReducer",
+      "react/learn/extracting-state-logic-into-a-reducer"
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "en",
+    "question": "How do I share state between two components?",
+    "expected": ["react/learn/sharing-state-between-components"]
+  },
+  {
+    "id": 8,
+    "kind": "en",
+    "question": "How do I pass data deeply without passing props through every level?",
+    "expected": [
+      "react/learn/passing-data-deeply-with-context",
+      "react/reference/react/useContext"
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "en",
+    "question": "How do I run code when a component appears on screen or when a value changes?",
+    "expected": [
+      "react/learn/synchronizing-with-effects",
+      "react/reference/react/useEffect"
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "en",
+    "question": "When should I not use an Effect?",
+    "expected": ["react/learn/you-might-not-need-an-effect"]
+  },
+  {
+    "id": 11,
+    "kind": "en",
+    "question": "How do I access a DOM node directly?",
+    "expected": [
+      "react/learn/manipulating-the-dom-with-refs",
+      "react/reference/react/useRef"
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "en",
+    "question": "How do I avoid recalculating an expensive value on every render?",
+    "expected": ["react/reference/react/useMemo"]
+  },
+  {
+    "id": 13,
+    "kind": "en",
+    "question": "Why do components have to be pure functions?",
+    "expected": ["react/learn/keeping-components-pure"]
+  },
+  {
+    "id": 14,
+    "kind": "en",
+    "question": "How do I write a story with args?",
+    "expected": ["sb/writing-stories/args"]
+  },
+  {
+    "id": 15,
+    "kind": "en",
+    "question": "How do I add a decorator to wrap my stories?",
+    "expected": ["sb/writing-stories/decorators"]
+  },
+  {
+    "id": 16,
+    "kind": "en",
+    "question": "How do I simulate user interaction in a story?",
+    "expected": ["sb/writing-stories/play-function"]
+  },
+  {
+    "id": 17,
+    "kind": "en",
+    "question": "How do I set parameters for a story?",
+    "expected": ["sb/writing-stories/parameters"]
+  },
+  {
+    "id": 18,
+    "kind": "en",
+    "question": "How do I let users edit story args in the UI with controls?",
+    "expected": ["sb/essentials/controls"]
+  },
+  {
+    "id": 19,
+    "kind": "en",
+    "question": "How do I write my first story?",
+    "expected": ["sb/writing-stories"]
+  },
+  {
+    "id": 20,
+    "kind": "en",
+    "question": "How do I check the accessibility of my stories?",
+    "expected": ["sb/writing-tests/accessibility-testing"]
+  },
+  {
+    "id": 21,
+    "kind": "es",
+    "question": "¿Cómo mantengo el estado en un componente?",
+    "expected": [
+      "react/learn/state-a-components-memory",
+      "react/reference/react/useState"
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "es",
+    "question": "¿Cuál es la diferencia entre useState y useReducer?",
+    "expected": [
+      "react/reference/react/useReducer",
+      "react/learn/extracting-state-logic-into-a-reducer"
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "es",
+    "question": "¿Cómo comparto estado entre dos componentes?",
+    "expected": ["react/learn/sharing-state-between-components"]
+  },
+  {
+    "id": 24,
+    "kind": "es",
+    "question": "¿Cómo escribo un story con args?",
+    "expected": ["sb/writing-stories/args"]
+  },
+  {
+    "id": 25,
+    "kind": "es",
+    "question": "¿Cómo agrego un decorator para envolver mis stories?",
+    "expected": ["sb/writing-stories/decorators"]
+  },
+  { "id": 26, "kind": "ood", "question": "best pizza recipe", "expected": [] },
+  {
+    "id": 27,
+    "kind": "ood",
+    "question": "what is the capital of France",
+    "expected": []
+  },
+  {
+    "id": 28,
+    "kind": "ood",
+    "question": "how do I train a neural network in PyTorch",
+    "expected": []
+  },
+  {
+    "id": 29,
+    "kind": "ood",
+    "question": "how do I deploy a React app to Vercel",
+    "expected": []
+  },
+  {
+    "id": 30,
+    "kind": "ood",
+    "question": "explain Vue's composition API",
+    "expected": []
+  }
+]

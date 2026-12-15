@@ -1,0 +1,68 @@
+[
+  {
+    "id": 21,
+    "kind": "es",
+    "question": "¿Cómo mantengo el estado en un componente?",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 1383,
+    "warnings": []
+  },
+  {
+    "id": 22,
+    "kind": "es",
+    "question": "¿Cuál es la diferencia entre useState y useReducer?",
+    "outcome": "respondida",
+    "answer": "La principal diferencia es que useReducer es muy similar a useState, pero permite trasladar la lógica de actualización del estado desde los manejadores de eventos a una única función fuera del componente [1].",
+    "sources": [
+      "https://react.dev/reference/react/useReducer"
+    ],
+    "cited_ok": true,
+    "tokens": 893,
+    "warnings": []
+  },
+  {
+    "id": 23,
+    "kind": "es",
+    "question": "¿Cómo comparto estado entre dos componentes?",
+    "outcome": "respondida",
+    "answer": "Para compartir estado entre dos componentes y lograr que cambien siempre juntos, debes quitar el estado de ambos componentes, moverlo a su componente padre común más cercano y luego pasarlo hacia abajo a través de las props [1, 2, 4]. Este proceso se conoce como \"levantar el estado\" (lifting state up) [1, 2, 3].",
+    "sources": [
+      "https://react.dev/learn/sharing-state-between-components",
+      "https://react.dev/learn/managing-state",
+      "https://react.dev/learn/you-might-not-need-an-effect",
+      "https://react.dev/learn"
+    ],
+    "cited_ok": true,
+    "tokens": 1190,
+    "warnings": []
+  },
+  {
+    "id": 24,
+    "kind": "es",
+    "question": "¿Cómo escribo un story con args?",
+    "outcome": "sin_respuesta_en_fuentes",
+    "answer": "No lo sé con la documentación disponible.",
+    "sources": [],
+    "cited_ok": false,
+    "tokens": 933,
+    "warnings": []
+  },
+  {
+    "id": 25,
+    "kind": "es",
+    "question": "¿Cómo agrego un decorator para envolver mis stories?",
+    "outcome": "respondida",
+    "answer": "Un decorator es una forma de envolver una story con funcionalidad de renderizado adicional, como marcado extra o simulaciones de contexto [1]. Puedes configurar decorators a nivel de story, de componente y global [2]. También se pueden usar funciones que envuelven la story en marcado adicional o contexto, aplicándose de forma individual o como un arreglo [6].",
+    "sources": [
+      "https://storybook.js.org/docs/writing-stories/decorators",
+      "https://storybook.js.org/docs/writing-stories",
+      "https://storybook.js.org/docs/writing-stories/csf/api"
+    ],
+    "cited_ok": true,
+    "tokens": 1136,
+    "warnings": []
+  }
+]

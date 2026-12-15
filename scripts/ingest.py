@@ -26,10 +26,17 @@ def collect(cfg, limit=None):
     return files[:limit] if limit else files
 
 if __name__ == "__main__":
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--max-chars", type=int, default=MAX_CHARS)
+    ap.add_argument("--collection", default="docs")
+    args = ap.parse_args()
+
     all_chunks = []
     for source, cfg in SOURCES.items():
-        files = collect(cfg, limit)
+        files = collect(cfg, args.limit)
         if not files:
             print(f"{source}: no se encontraron archivos en {cfg['root']}")
             continue
@@ -37,7 +44,7 @@ if __name__ == "__main__":
         for p in files:
             rel = p.relative_to(cfg["root"]).as_posix()
             text = p.read_text(encoding="utf-8", errors="ignore")
-            src_chunks += chunk_text(text, source, rel, MAX_CHARS)
+            src_chunks += chunk_text(text, source, rel, args.max_chars)
         if not src_chunks:
             print(f"{source}: {len(files)} archivos pero 0 chunks")
             continue
@@ -47,5 +54,5 @@ if __name__ == "__main__":
         all_chunks += src_chunks
     if all_chunks:
         t0 = time.perf_counter()
-        total = index_chunks(all_chunks, reset=True)
-        print(f"indexados {total} chunks en {time.perf_counter() - t0:.0f} s")
+        total = index_chunks(all_chunks, name=args.collection, reset=True)
+        print(f"indexados {total} chunks en la colección '{args.collection}' en {time.perf_counter() - t0:.0f} s")

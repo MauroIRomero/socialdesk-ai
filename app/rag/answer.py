@@ -8,7 +8,7 @@ from app.rag.retrieve import Hit
 from app.resilience import call_with_retry
 
 NO_SE = "No lo sé con la documentación disponible."
-CITATION = re.compile(r"\[(\d+)\]")
+CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 class Answer(BaseModel):
     enough_evidence: bool
@@ -20,6 +20,9 @@ class AnswerResult:
     answer: Answer
     total_tokens: int
     prompt_tokens: int
+
+def _cited_numbers(text: str) -> set[int]:
+    return {int(n) for group in CITATION.findall(text) for n in re.findall(r"\d+", group)}
 
 def build_prompt(question: str, hits: list[Hit]) -> str:
     rules = (
@@ -37,7 +40,7 @@ def build_prompt(question: str, hits: list[Hit]) -> str:
 
 def check_citations(answer: Answer, n_sources: int) -> list[str]:
     problems = []
-    cited = {int(x) for x in CITATION.findall(answer.answer)}
+    cited = _cited_numbers(answer.answer)
     if answer.enough_evidence and not cited:
         problems.append("la respuesta no cita ninguna fuente")
     if any(c < 1 or c > n_sources for c in cited):
