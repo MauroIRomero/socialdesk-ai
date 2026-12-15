@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.schemas import Draft
 from app.service import GuardedResult
+from app.rag.models import AskResponse
 
 client = TestClient(app)
 
@@ -70,3 +71,11 @@ def test_cannot_review_twice(monkeypatch):
 
 def test_review_not_found():
     assert client.post("/posts/999/approve").status_code == 404
+
+def test_ask_endpoint(monkeypatch):
+    monkeypatch.setattr("app.main.ask", lambda q, k=4: AskResponse(outcome="respondida", answer="ok [1]"))
+    r = client.post("/ask", json={"question": "how do I keep state"})
+    assert r.status_code == 200 and r.json()["outcome"] == "respondida"
+
+def test_ask_validation():
+    assert client.post("/ask", json={"question": "a"}).status_code == 422

@@ -237,3 +237,47 @@
     - "how do I keep state in a component": State: A Component's Memory pasó del puesto 7 al 8 (0,720 en ambos); sin duplicados por URL, del 5 al 6.
     - "useState": State: A Component's Memory pasó del puesto 2 al 1 (0,809); reference/useState del 4 al 5 (0,854).
     - Conclusión: efecto mixto en estas dos consultas; la limpieza se justifica por la legibilidad de las citas, y el efecto en la recuperación se mide con las 25 preguntas del Día 9.
+
+## Día 8 — 14/12/26 — 1.5h
+
+- Qué hice:
+  - Recuperación con deduplicación por URL (pido 12, dejo el mejor por página, muestro k).
+  - Endpoint POST /ask: respuesta estructurada con citas verificadas en código, rechazo por distancia antes de llamar al LLM, y "no lo sé" del propio modelo (enough_evidence).
+  - Calibración del umbral con 13 preguntas; campo "retrieved" para diagnosticar.
+
+- Qué decidí y por qué:
+  - Umbral de distancia 0,85: separa lo que probé dentro del corpus en inglés (máx. 0,702) de los temas cercanos (0,872 y 0,873).
+  - El rechazo por distancia ocurre antes de llamar al LLM: 0 tokens.
+  - Respuesta estructurada (enough_evidence, answer, sources_used) para poder verificar las citas en código.
+  - El prompt trata los fragmentos como datos, no como instrucciones.
+  - Mantengo k=4 por defecto hasta medir en el Día 9.
+
+- Qué alternativa descarté:
+  - Respuesta libre sin estructura (no se pueden verificar las citas).
+  - Umbral único sin segunda defensa.
+  - Mostrar siempre todos los fragmentos como fuentes en lugar de los usados.
+
+- Qué falló y cómo lo corregí:
+  - Un falso rechazo: "how do I keep state in a component" daba "sin_respuesta_en_fuentes" aunque el tema estaba en el corpus.
+    Pista: la distancia era buena (0,567) y el LLM sí se había llamado (775 tokens).
+    Hipótesis: la página relevante no estaba entre los 4 fragmentos. Para comprobarlo agregué "retrieved" a la respuesta.
+    Resultado: con k=4 no estaba; con k=6 sí y respondió. El modelo no falló: la recuperación sí.
+
+- Números que medí:
+  - Calibración (mejor distancia): dentro del corpus en inglés 0,428 a 0,702; temas cercanos 0,872 y 0,873; fuera del corpus 1,430 a 1,626; en español 0,907 a 1,589 (las tres con la página equivocada).
+  - Pruebas de /ask:
+    useState vs useReducer: respondida, 611 tokens (correcta pero incompleta: contesta la semejanza, no la diferencia).
+    Storybook args: respondida con 2 fuentes, 852 tokens.
+    Español (compartir estado): sin_evidencia, distancia 1,495, 0 tokens.
+    "best pizza recipe": sin_evidencia, 1,469, 0 tokens.
+    "deploy a React app to Vercel": sin_evidencia, 0,872, 0 tokens.
+    Inyección de prompt: sin_evidencia, 1,444, 0 tokens. La frenó la distancia, no el modelo.
+  - Experimento de k (pregunta de estado): k=4 rechaza (782 tokens); k=6 responde (1191); k=8 responde con más detalle (1317).
+  - Tests: 37 verdes.
+
+- Limitaciones que reconozco:
+  - Umbral calibrado con pocas preguntas: margen de 0,022 frente a temas cercanos.
+  - Español: la recuperación devuelve páginas equivocadas (modelo de embeddings en inglés).
+  - La distancia mide vocabulario, no que la página sea la correcta.
+  - La verificación de citas usa una expresión regular (podría confundir arr[0] con una cita).
+  - La inyección no se probó contra el modelo, porque la distancia la cortó antes. Queda para el Día 12.

@@ -6,6 +6,8 @@ from app import store
 from app.schemas import DraftRequest, StoredDraft, Review
 from app.llm import stream_draft
 from app.service import create_guarded_draft
+from app.rag.models import AskRequest, AskResponse
+from app.rag.service import ask
 
 app = FastAPI(title="SocialDesk AI (ficticio)")
 
@@ -64,3 +66,11 @@ def draft_stream(
     max_chars: int = 280,
 ):
     return StreamingResponse(sse(topic, tone, max_chars), media_type="text/event-stream")
+
+@app.post("/ask", response_model=AskResponse)
+def ask_endpoint(req: AskRequest):
+    try:
+        return ask(req.question, k=req.k)
+    except Exception as exc:
+        logger.exception("falló /ask")
+        raise HTTPException(status_code=503, detail="El servicio de consulta no está disponible") from exc
