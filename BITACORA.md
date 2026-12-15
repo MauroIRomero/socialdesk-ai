@@ -196,3 +196,44 @@
   - Los casos de largo no fallaron, así que esa regla no se ejercitó.
   - Los tokens de los intentos fallidos no se suman al conteo.
   - Cada prueba de ráfaga fue una sola corrida.
+
+## Día 7 — 14/12/26 — 1h
+
+- Qué hice:
+  - Fijé Python 3.13, descargué documentación pública de React y Storybook (descarga parcial con git sparse-checkout) y armé el pipeline de limpieza, fragmentación e indexación en Chroma.
+  - Tests del fragmentador y de las URLs.
+
+- Qué decidí y por qué:
+  - Fijar Python 3.13: Chroma depende de onnxruntime, que no publicaba paquetes para Python 3.14+. El Dockerfile del Día 15 usará la misma versión.
+  - Cortar por títulos (# a ###) con tope de 1200 caracteres y partir los trozos largos por párrafos: conserva el sentido de cada sección.
+  - Descartar los bloques de código de ejemplo (Sandpack) y las carpetas que empiezan con "\_" (snippets y recursos de Storybook): son muchos caracteres con poco texto explicativo.
+  - Cada fragmento lleva título y sección al principio y la URL en los metadatos, para poder citar.
+  - Embeddings locales de Chroma: gratis, sin cuota y sin dependencia externa.
+
+- Qué alternativa descarté:
+  - Embeddings de Gemini (gastan cuota).
+  - Fragmentos de tamaño fijo sin respetar títulos.
+  - Incluir los ejemplos de código.
+
+- Qué falló y cómo lo corregí:
+  - Nada
+
+- Números que medí:
+  - React: 101 archivos, 1595 chunks, tamaño medio 893 caracteres (máx. 1361).
+  - Storybook: 190 archivos, 2087 chunks, tamaño medio 673 caracteres (máx. 1319).
+  - Total 3682 chunks indexados en 86 s (~43 por segundo).
+  - Distancias (L2, menor = más cercano):
+    "how do I keep state in a component" 0,57 a 0,62; "how to write stories with args" 0,70 a 0,85;
+    "best pizza recipe" (fuera del corpus) 1,47 a 1,53.
+  - 28 tests verdes.
+
+- Limitaciones que reconozco:
+  - Corpus y consultas en inglés; el modelo de embeddings por defecto está pensado para inglés.
+  - Resultados repetidos de una misma página (pendiente de resolver en el Día 8).
+  - La consulta de estado no trajo la página más directa en el top 3 (a medir en el Día 9).
+  - Licencias: React (CC-BY-4.0, según LICENSE-DOCS.md); Storybook: [completá].
+
+  - Después de limpiar las anclas:
+    - "how do I keep state in a component": State: A Component's Memory pasó del puesto 7 al 8 (0,720 en ambos); sin duplicados por URL, del 5 al 6.
+    - "useState": State: A Component's Memory pasó del puesto 2 al 1 (0,809); reference/useState del 4 al 5 (0,854).
+    - Conclusión: efecto mixto en estas dos consultas; la limpieza se justifica por la legibilidad de las citas, y el efecto en la recuperación se mide con las 25 preguntas del Día 9.

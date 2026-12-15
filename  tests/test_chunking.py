@@ -45,3 +45,11 @@ def test_to_url():
     assert to_url("react", "src/content/learn/index.md") == "https://react.dev/learn"
     assert to_url("react", "src/content/reference/react/useState.md") == "https://react.dev/reference/react/useState"
     assert to_url("storybook", "docs/writing-stories/args.mdx") == "https://storybook.js.org/docs/writing-stories/args"
+
+def test_anchor_ids_are_removed_from_headings():
+    text = (
+        "---\ntitle: T\n---\n\n## Mi sección {/*mi-seccion*/}\n\n"
+        + "Contenido suficiente para superar el mínimo de caracteres del fragmento. " * 2
+    )
+    chunks = chunk_text(text, "react", "src/content/learn/t.md")
+    assert chunks[0].metadata["heading"] == "Mi sección"

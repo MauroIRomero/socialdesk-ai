@@ -8,6 +8,7 @@ SANDPACK = re.compile(r"<Sandpack.*?</Sandpack>", re.DOTALL)
 IMPORT_LINE = re.compile(r"^import .*$", re.MULTILINE)
 JSX_TAG = re.compile(r"</?[A-Z][A-Za-z0-9]*[^>]*>")
 HEADING = re.compile(r"^(#{1,3})\s+(.+?)\s*$")
+ANCHOR = re.compile(r"\s*\{/\*.*?\*/\}")
 MIN_CHARS = 60
 
 @dataclass
@@ -42,6 +43,7 @@ def _clean(text: str):
     text = SANDPACK.sub("", text)
     text = IMPORT_LINE.sub("", text)
     text = JSX_TAG.sub("", text)
+    text = ANCHOR.sub("", text)
     return title, text
 
 def _sections(text: str, default_heading: str):
