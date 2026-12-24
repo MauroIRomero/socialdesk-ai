@@ -1,0 +1,17 @@
+{
+  "name": "legacy-b",
+  "dependencies": {
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "moment": "2.29.1",
+    "moment-timezone": "0.5.31"
+  },
+  "devDependencies": {
+    "@storybook/react": "5.3.19",
+    "node-sass": "4.14.1",
+    "sass-loader": "8.0.2",
+    "webpack": "4.44.2",
+    "enzyme": "3.11.0",
+    "enzyme-adapter-react-16": "1.15.5"
+  }
+}
