@@ -4,3 +4,6 @@ __pycache__/
 chroma_data/
 data/*.db
 data/raw/
+data/agent/plans/
+.pytest_cache/
+.vscode/

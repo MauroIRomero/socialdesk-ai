@@ -6,6 +6,8 @@ dependencies = [
     "chromadb>=1.5.9",
     "fastapi[standard]>=0.167.0",
     "google-genai>=3.9.0",
+    "httpx>=0.29.0",
+    "mcp>=1.10,<2",
     "pydantic-settings>=2.16.4",
     "rank-bm25>=0.2.2",
 ]
@@ -14,6 +16,9 @@ dependencies = [
 dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
+]
+spike = [
+    "pydantic-ai-slim[google]>=2.83.0",
 ]
 [tool.pytest.ini_options]
 pythonpath = ["."]
